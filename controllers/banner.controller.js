@@ -19,7 +19,6 @@ const uploadToCloudinary = (fileBuffer) => {
 };
 
 
-// CREATE
 const createBanner = async (req, res) => {
     try {
         const data = {
@@ -57,7 +56,6 @@ const createBanner = async (req, res) => {
 };
 
 
-// GET ALL
 const getBanners = async (req, res) => {
     try {
         const banners = await Banner.find(
@@ -80,7 +78,6 @@ const getBanners = async (req, res) => {
 };
 
 
-// UPDATE
 const updateBanner = async (req, res) => {
     try {
         const banner = await Banner.findById(req.params.bannerId);
@@ -120,12 +117,10 @@ const updateBanner = async (req, res) => {
             banner.order = req.body.order;
         }
 
-        // لو المستخدم رفع صورة جديدة
         if (req.file) {
 
             const result = await uploadToCloudinary(req.file.buffer);
 
-            // حذف الصورة القديمة
             if (banner.image && banner.image.publicId) {
                 await cloudinary.uploader.destroy(
                     banner.image.publicId
@@ -154,7 +149,6 @@ const updateBanner = async (req, res) => {
 };
 
 
-// DELETE
 const deleteBanner = async (req, res) => {
     try {
         const banner = await Banner.findById(
@@ -168,14 +162,12 @@ const deleteBanner = async (req, res) => {
             });
         }
 
-        // حذف الصورة من Cloudinary
         if (banner.image && banner.image.publicId) {
             await cloudinary.uploader.destroy(
                 banner.image.publicId
             );
         }
 
-        // حذف الـ Banner من MongoDB
         await Banner.findByIdAndDelete(
             req.params.bannerId
         );
@@ -194,7 +186,6 @@ const deleteBanner = async (req, res) => {
 };
 
 
-// REORDER
 const reorderBanners = async (req, res) => {
     try {
         const { orderedIds } = req.body;
