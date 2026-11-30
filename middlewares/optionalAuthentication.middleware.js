@@ -3,7 +3,6 @@ const jwt = require("jsonwebtoken");
 const optionalAuthentication = (req, res, next) => {
     const authHeader = req.headers.authorization;
 
-    // مفيش Token
     if (!authHeader) {
         return next();
     }
