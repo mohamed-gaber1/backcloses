@@ -1,7 +1,6 @@
 const PriceRange = require("../models/priceRange.model");
 
 
-// Get all price ranges
 const getPriceRanges = async (req, res) => {
     try {
         const priceRanges = await PriceRange.find()
@@ -22,7 +21,6 @@ const getPriceRanges = async (req, res) => {
 };
 
 
-// Create price range
 const createPriceRange = async (req, res) => {
     try {
         const priceRange = await PriceRange.create(req.body);
@@ -41,7 +39,6 @@ const createPriceRange = async (req, res) => {
 };
 
 
-// Update price range
 const updatePriceRange = async (req, res) => {
     try {
         const priceRange = await PriceRange.findByIdAndUpdate(
@@ -74,7 +71,6 @@ const updatePriceRange = async (req, res) => {
 };
 
 
-// Delete price range
 const deletePriceRange = async (req, res) => {
     try {
         const priceRange = await PriceRange.findByIdAndDelete(
