@@ -11,7 +11,6 @@ const {
 } = require("../validation/testimonial.validation");
 
 
-// Create
 router.post(
     "/",
     createTestimonialValidation,
@@ -19,7 +18,6 @@ router.post(
 );
 
 
-// Get
 router.get(
     "/",
     optionalAuthentication,
@@ -27,7 +25,6 @@ router.get(
 );
 
 
-// Approve
 router.patch(
     "/:testimonialId/approve",
     authentication,
@@ -35,7 +32,6 @@ router.patch(
 );
 
 
-// Reject
 router.patch(
     "/:testimonialId/reject",
     authentication,
@@ -43,7 +39,6 @@ router.patch(
 );
 
 
-// Delete
 router.delete(
     "/:testimonialId",
     authentication,
