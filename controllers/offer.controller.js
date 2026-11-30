@@ -19,7 +19,6 @@ const uploadToCloudinary = (fileBuffer) => {
 };
 
 
-// CREATE
 const createOffer = async (req, res) => {
     try {
         const data = {
@@ -55,7 +54,6 @@ const createOffer = async (req, res) => {
 };
 
 
-// GET
 const getAllOffers = async (req, res) => {
     try {
         const offers = await Offer.find({}, { __v: 0 });
@@ -75,7 +73,6 @@ const getAllOffers = async (req, res) => {
 };
 
 
-// UPDATE
 const updateOffer = async (req, res) => {
     try {
         const offer = await Offer.findById(req.params.offerId);
@@ -109,14 +106,12 @@ const updateOffer = async (req, res) => {
 
         if (req.file) {
 
-            // Delete old image
             if (offer.image && offer.image.publicId) {
                 await cloudinary.uploader.destroy(
                     offer.image.publicId
                 );
             }
 
-            // Upload new image
             const result = await uploadToCloudinary(
                 req.file.buffer
             );
@@ -143,7 +138,6 @@ const updateOffer = async (req, res) => {
 };
 
 
-// DELETE
 const deleteOffer = async (req, res) => {
     try {
         const offer = await Offer.findById(req.params.offerId);
@@ -155,14 +149,12 @@ const deleteOffer = async (req, res) => {
             });
         }
 
-        // Delete image from Cloudinary
         if (offer.image && offer.image.publicId) {
             await cloudinary.uploader.destroy(
                 offer.image.publicId
             );
         }
 
-        // Delete offer from MongoDB
         await Offer.findByIdAndDelete(req.params.offerId);
 
         res.status(200).json({
