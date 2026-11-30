@@ -1,7 +1,6 @@
 const Testimonial = require("../models/testimonial.model");
 
 
-// Create testimonial
 const createTestimonial = async (req, res) => {
     try {
         const testimonial = await Testimonial.create({
@@ -24,19 +23,15 @@ const createTestimonial = async (req, res) => {
 };
 
 
-// Get testimonials
 const getTestimonials = async (req, res) => {
     try {
         let filter = {};
 
-        // لو المستخدم مش عامل login
         if (!req.user) {
             filter.status = "approved";
         }
 
-        // لو المستخدم عامل login
         else {
-            // لو محدد status
             if (req.query.status) {
                 filter.status = req.query.status;
             }
@@ -61,7 +56,6 @@ const getTestimonials = async (req, res) => {
     }
 };
 
-// Approve
 const approveTestimonial = async (req, res) => {
     try {
 
@@ -95,7 +89,6 @@ const approveTestimonial = async (req, res) => {
 };
 
 
-// Reject
 const rejectTestimonial = async (req, res) => {
     try {
 
@@ -129,7 +122,6 @@ const rejectTestimonial = async (req, res) => {
 };
 
 
-// Delete
 const deleteTestimonial = async (req, res) => {
     try {
 
