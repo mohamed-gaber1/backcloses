@@ -138,7 +138,6 @@ const updateProduct=async(req,res)=>{
 const addProductImages = async (req, res) => {
     try {
 
-        // 1- نتأكد إن المنتج موجود
         const product = await Product.findById(req.params.productId);
 
         if (!product) {
@@ -148,7 +147,6 @@ const addProductImages = async (req, res) => {
             });
         }
 
-        // 2- نتأكد إن فيه صور اترفعت
         if (!req.files || req.files.length === 0) {
             return res.status(400).json({
                 status: "fail",
@@ -156,7 +154,6 @@ const addProductImages = async (req, res) => {
             });
         }
 
-        // 3- هنرفع الصور على Cloudinary
         const uploadedImages = [];
 
         for (const file of req.files) {
@@ -170,13 +167,10 @@ const addProductImages = async (req, res) => {
 
         }
 
-        // 4- نضيف الصور الجديدة على الصور القديمة
         product.images.push(...uploadedImages);
 
-        // 5- نحفظ المنتج
         await product.save();
 
-        // 6- نرجع النتيجة
         res.status(200).json({
             status: "success",
             data: product
@@ -195,7 +189,6 @@ const deleteProductImage = async (req, res) => {
     try {
         const { productId } = req.params;
         const { public_id } = req.body;
-        // نتأكد إن المنتج موجود
         const product = await Product.findById(productId);
 
         if (!product) {
@@ -205,15 +198,12 @@ const deleteProductImage = async (req, res) => {
             });
         }
 
-        // حذف الصورة من Cloudinary
         await cloudinary.uploader.destroy(public_id);
 
-        // حذف الصورة من Array
         product.images = product.images.filter(
             (image) => image.public_id !== public_id
         );
 
-        // حفظ التعديل
         await product.save();
 
         res.status(200).json({
