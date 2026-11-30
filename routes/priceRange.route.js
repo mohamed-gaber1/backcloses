@@ -11,14 +11,12 @@ const {
 const priceRangeController = require("../controllers/priceRange.controller");
 
 
-// Public
 router.get(
     "/",
     priceRangeController.getPriceRanges
 );
 
 
-// Admin panel
 router.post(
     "/",
     authentication,
