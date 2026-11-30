@@ -19,7 +19,6 @@ const uploadToCloudinary = (fileBuffer) => {
 };
 
 
-// GET
 const getAbout = async (req, res) => {
     try {
         let about = await About.findOne({}, { __v: 0 });
@@ -44,12 +43,10 @@ const getAbout = async (req, res) => {
 };
 
 
-// UPDATE
 const updateAbout = async (req, res) => {
     try {
         let about = await About.findOne();
 
-        // أول مرة
         if (!about) {
             const data = {
                 title: req.body.title || "About Us",
@@ -72,7 +69,6 @@ const updateAbout = async (req, res) => {
 
         } else {
 
-            // تحديث البيانات فقط لو اتبعت
             if (req.body.title !== undefined) {
                 about.title = req.body.title;
             }
@@ -85,14 +81,12 @@ const updateAbout = async (req, res) => {
                 about.stats = req.body.stats;
             }
 
-            // لو فيه صورة جديدة
             if (req.file) {
 
                 const result = await uploadToCloudinary(
                     req.file.buffer
                 );
 
-                // حذف الصورة القديمة
                 if (
                     about.image &&
                     about.image.publicId
