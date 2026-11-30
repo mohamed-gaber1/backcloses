@@ -12,14 +12,12 @@ const {
 const bannerController = require("../controllers/banner.controller");
 
 
-// Public
 router.get(
     "/",
     bannerController.getBanners
 );
 
 
-// Admin panel
 router.post(
     "/",
     authentication,
