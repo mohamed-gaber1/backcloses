@@ -90,12 +90,10 @@ const updateCategory = async (req, res) => {
             });
         }
 
-        // Update name
         if (req.body.name !== undefined) {
             category.name = req.body.name;
         }
 
-        // Remove image
         if (req.body.removeImage === "true" || req.body.removeImage === true) {
             if (category.image && category.image.publicId) {
                 await cloudinary.uploader.destroy(category.image.publicId);
@@ -104,9 +102,7 @@ const updateCategory = async (req, res) => {
             category.image = undefined;
         }
 
-        // Upload new image
         if (req.file) {
-            // Delete old image first
             if (category.image && category.image.publicId) {
                 await cloudinary.uploader.destroy(category.image.publicId);
             }
@@ -155,12 +151,10 @@ const deleteCategory = async (req, res) => {
             });
         }
 
-        // Delete image from Cloudinary
         if (category.image && category.image.publicId) {
             await cloudinary.uploader.destroy(category.image.publicId);
         }
 
-        // Delete category from MongoDB
         await Category.findByIdAndDelete(req.params.categoryId);
 
         res.status(200).json({
