@@ -4,7 +4,6 @@ const getSettings = async (req, res) => {
     try {
         let settings = await Settings.findOne({}, { __v: 0 });
 
-        // لو مفيش Settings، نرجع بيانات فاضية بدل Error
         if (!settings) {
             settings = await Settings.create({
                 storeName: "Nokhba Men"
@@ -29,7 +28,6 @@ const updateSettings = async (req, res) => {
     try {
         let settings = await Settings.findOne();
 
-        // لو أول مرة نعمل Settings
         if (!settings) {
             settings = await Settings.create(req.body);
         } else {
